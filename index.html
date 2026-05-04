@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Summer Physique Meal Prep OS</title>
+<style>
+:root{
+  --bg:#0a0a0c;
+  --bg-elev:#121215;
+  --bg-elev-2:#1a1a1f;
+  --line:#26262d;
+  --line-soft:#1f1f25;
+  --text:#ececf1;
+  --text-dim:#9b9ba8;
+  --text-faint:#65656f;
+  --accent:#7dd3fc;
+  --accent-2:#a78bfa;
+  --good:#34d399;
+  --warn:#fbbf24;
+  --bad:#f87171;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 0 rgba(255,255,255,.03), 0 8px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{padding-bottom:90px;min-height:100vh}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg-elev-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input[type="number"]{appearance:textfield;-moz-appearance:textfield}
+input[type="checkbox"]{width:auto;accent-color:var(--accent)}
+label{font-size:13px;color:var(--text-dim);display:block;margin-bottom:6px}
+hr{border:none;border-top:1px solid var(--line-soft);margin:18px 0}
+h1,h2,h3,h4{margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+h1{font-size:22px}
+h2{font-size:18px}
+h3{font-size:15px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+small{color:var(--text-faint);font-size:12px}
+
+/* ---------- Layout ---------- */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.85);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line-soft)}
+.head-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:16px}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-right:8px;vertical-align:middle}
+.date-pill{font-size:12px;color:var(--text-dim);background:var(--bg-elev);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+
+main{max-width:780px;margin:0 auto;padding:14px 14px 32px}
+
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Tab bar ---------- */
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(10,10,12,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabbar-scroll{display:flex;gap:2px;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+.tabbar-scroll::-webkit-scrollbar{display:none}
+.tabbtn{flex:0 0 auto;background:transparent;color:var(--text-dim);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;transition:color .15s, background .15s}
+.tabbtn .ic{font-size:18px;line-height:1}
+.tabbtn.active{color:var(--text);background:var(--bg-elev)}
+
+/* ---------- Cards ---------- */
+.card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card.sub{background:var(--bg-elev-2);border-color:var(--line)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-head h2{margin:0}
+
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.row.spread{justify-content:space-between}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bg-elev-2);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;font-size:14px;font-weight:500;transition:transform .05s, background .15s, border-color .15s}
+.btn:hover{background:#22222a}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#3a82f6 0%,#7c5cff 100%);border-color:transparent;color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent}
+.btn.danger{background:#2a1414;border-color:#532222;color:#ffb4b4}
+.btn.small{padding:7px 10px;font-size:13px}
+.btn.full{width:100%}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Stats ---------- */
+.stat{background:var(--bg-elev-2);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:12px}
+.stat .lbl{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat .val{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.stat .sub{font-size:11px;color:var(--text-dim);margin-top:2px}
+.stat.good .val{color:var(--good)}
+.stat.warn .val{color:var(--warn)}
+.stat.bad .val{color:var(--bad)}
+
+.bar{position:relative;height:8px;background:#22222a;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar > span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:6px;transition:width .3s}
+.bar.good > span{background:linear-gradient(90deg,#22c55e,#34d399)}
+.bar.warn > span{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar.bad > span{background:linear-gradient(90deg,#ef4444,#f87171)}
+
+/* ---------- Score ring ---------- */
+.score-wrap{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:108px;height:108px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.ring .num small{display:block;font-size:11px;color:var(--text-faint);text-align:center;margin-top:2px;font-weight:500}
+.score-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;flex:1}
+.score-checks .ck{display:flex;align-items:center;gap:6px;color:var(--text-dim)}
+.score-checks .ck.on{color:var(--text)}
+.score-checks .ck .b{width:14px;height:14px;border-radius:4px;border:1.5px solid #3a3a44;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:transparent}
+.score-checks .ck.on .b{background:var(--good);border-color:var(--good);color:#0a0a0c}
+
+/* ---------- Lists ---------- */
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-elev-2);border:1px solid var(--line-soft);border-radius:var(--radius-sm);margin-bottom:6px;cursor:pointer;transition:background .15s}
+.checklist li:hover{background:#1f1f25}
+.checklist li .box{width:18px;height:18px;border-radius:5px;border:1.5px solid #3a3a44;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:transparent;font-size:12px;font-weight:700}
+.checklist li.done .box{background:var(--good);border-color:var(--good);color:#0a0a0c}
+.checklist li.done .lbl{text-decoration:line-through;color:var(--text-faint)}
+.checklist li .lbl{flex:1}
+.checklist li .meta{font-size:11px;color:var(--text-faint)}
+
+.tag{display:inline-block;padding:3px 8px;font-size:11px;background:var(--bg-elev-2);border:1px solid var(--line);border-radius:999px;color:var(--text-dim);margin-right:4px;margin-bottom:4px}
+.tag.good{color:var(--good);border-color:#1f4d3c;background:#0e2419}
+.tag.warn{color:var(--warn);border-color:#5a4322;background:#241a0a}
+.tag.bad{color:var(--bad);border-color:#5a2222;background:#240a0a}
+.tag.acc{color:var(--accent);border-color:#1f3a5a;background:#0a1828}
+
+/* ---------- Food / Meal cards ---------- */
+.list-item{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px}
+.list-item.tap{cursor:pointer}
+.list-item .name{font-weight:600;margin-bottom:2px}
+.list-item .desc{font-size:13px;color:var(--text-dim)}
+.list-item .row.macros{margin-top:8px;font-size:12px;color:var(--text-dim);gap:14px;flex-wrap:wrap}
+.list-item .row.macros span b{color:var(--text);font-weight:600}
+
+.search{position:relative;margin-bottom:10px}
+.search input{padding-left:36px}
+.search::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;background:radial-gradient(circle at 35% 35%, transparent 4px, var(--text-faint) 5px, transparent 6px);opacity:.7}
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 12px;font-size:12px;background:var(--bg-elev-2);border:1px solid var(--line);border-radius:999px;color:var(--text-dim);font-weight:500}
+.chip.active{background:var(--text);color:#0a0a0c;border-color:var(--text)}
+
+/* ---------- Modal ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-back.open{display:flex}
+.modal{background:var(--bg-elev);border-top:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:780px;max-height:92vh;overflow-y:auto;padding:18px;animation:slideup .25s ease}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:-18px;background:var(--bg-elev);padding:18px 0 12px;margin:-18px 0 14px;z-index:2;border-bottom:1px solid var(--line-soft)}
+.modal-head h2{margin:0}
+.x{width:32px;height:32px;border-radius:50%;background:var(--bg-elev-2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-dim)}
+
+/* ---------- Planner ---------- */
+.day-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{flex:0 0 auto;padding:8px 14px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--line-soft);font-size:13px;color:var(--text-dim);font-weight:500;text-align:center;min-width:60px}
+.day-tab.active{background:var(--text);color:#0a0a0c;border-color:var(--text)}
+.slot{background:var(--bg-elev);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot .slot-lbl{font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.slot .slot-meal{font-weight:500;margin-top:2px}
+.slot .slot-meal.empty{color:var(--text-faint);font-weight:400;font-style:italic}
+
+/* ---------- Logs / Restaurant ---------- */
+.log-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px}
+.log-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.log-card img{max-width:100%;border-radius:8px;margin-top:8px;display:block}
+.advice{background:#0e2419;border:1px solid #1f4d3c;color:#a7f3d0;padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;margin-top:8px;line-height:1.5}
+.advice.warn{background:#241a0a;border-color:#5a4322;color:#fde68a}
+.advice.bad{background:#240a0a;border-color:#5a2222;color:#fecaca}
+
+/* ---------- Charts ---------- */
+canvas{display:block;width:100%;height:auto;background:var(--bg-elev-2);border-radius:var(--radius-sm)}
+
+/* ---------- Rules / MFP / Cooking ---------- */
+.rule{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+.rule:last-child{border-bottom:none}
+.rule .n{width:22px;height:22px;border-radius:50%;background:var(--bg-elev-2);border:1px solid var(--line);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--text-dim);flex:0 0 auto}
+.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+.steps li{counter-increment:s;padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line-soft)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--bg-elev-2);border:1px solid var(--line);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.steps li:last-child{border-bottom:none}
+
+.callout{background:#0a1828;border:1px solid #1f3a5a;color:#bae6fd;padding:12px 14px;border-radius:var(--radius-sm);font-size:13px;line-height:1.55}
+.callout.warn{background:#241a0a;border-color:#5a4322;color:#fde68a}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:#0a0a0c;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:500;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+.empty{text-align:center;padding:30px 20px;color:var(--text-faint);font-size:13px}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-wrap">
+    <div class="brand"><span class="dot"></span>Physique OS</div>
+    <div class="date-pill" id="todayPill"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- =========== DASHBOARD =========== -->
+  <section class="section active" id="sec-dash">
+    <div class="card">
+      <div class="card-head"><h2>Today's score</h2><small id="scoreDate"></small></div>
+      <div class="score-wrap">
+        <div class="ring">
+          <svg width="108" height="108" viewBox="0 0 108 108">
+            <circle cx="54" cy="54" r="46" stroke="#22222a" stroke-width="10" fill="none"/>
+            <circle id="scoreRing" cx="54" cy="54" r="46" stroke="url(#g1)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          </svg>
+          <div class="num" id="scoreNum">0<small>/100</small></div>
+        </div>
+        <div class="score-checks" id="scoreChecks"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Targets vs today</h2><button class="btn small ghost" onclick="go('log')">Log →</button></div>
+      <div id="targetStats" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Today's meals</h2><button class="btn small ghost" onclick="go('plan')">Plan →</button></div>
+      <ul class="checklist" id="todayMeals"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Quick actions</h2></div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="go('log')">Log today</button>
+        <button class="btn" onclick="go('out')">Log eating out</button>
+        <button class="btn" onclick="go('plan')">This week's plan</button>
+        <button class="btn" onclick="go('grocery')">Grocery list</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== TARGETS =========== -->
+  <section class="section" id="sec-targets">
+    <div class="card">
+      <div class="card-head"><h2>Profile & targets</h2></div>
+      <p style="margin:0 0 14px;color:var(--text-dim);font-size:13px">Set your daily numbers. These power the dashboard score.</p>
+      <div class="grid-2" id="targetForm"></div>
+      <div style="margin-top:14px"><button class="btn primary full" onclick="saveTargets()">Save targets</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Goal preset</h2></div>
+      <p style="margin:0 0 10px;color:var(--text-dim);font-size:13px">Quick-fill targets based on your goal & body weight.</p>
+      <div class="btn-row">
+        <button class="btn small" onclick="applyPreset('cut')">Cut</button>
+        <button class="btn small" onclick="applyPreset('recomp')">Recomp</button>
+        <button class="btn small" onclick="applyPreset('lean')">Lean bulk</button>
+      </div>
+      <small style="display:block;margin-top:8px">Estimates only. Use MyFitnessPal data for exact tracking.</small>
+    </div>
+  </section>
+
+  <!-- =========== FOODS DB =========== -->
+  <section class="section" id="sec-foods">
+    <div class="card">
+      <div class="card-head"><h2>Costco bulk database</h2></div>
+      <div class="search"><input id="foodSearch" placeholder="Search foods..." oninput="renderFoods()"></div>
+      <div class="chip-row" id="foodChips"></div>
+      <div id="foodList"></div>
+      <small style="display:block;margin-top:10px">All numbers are estimates. Verify exact values in MyFitnessPal by scanning the label.</small>
+    </div>
+  </section>
+
+  <!-- =========== MEALS =========== -->
+  <section class="section" id="sec-meals">
+    <div class="card">
+      <div class="card-head"><h2>Meal bank</h2><small id="mealCount"></small></div>
+      <div class="search"><input id="mealSearch" placeholder="Search meals..." oninput="renderMeals()"></div>
+      <div class="chip-row" id="mealChips"></div>
+      <div id="mealList"></div>
+    </div>
+  </section>
+
+  <!-- =========== PLANNER =========== -->
+  <section class="section" id="sec-plan">
+    <div class="card">
+      <div class="card-head"><h2>Weekly planner</h2></div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn small primary" onclick="generate7()">Generate 7-day plan</button>
+        <button class="btn small" onclick="generate3Block()">3-day prep block</button>
+        <button class="btn small danger" onclick="clearWeek()">Clear week</button>
+      </div>
+      <div class="day-tabs" id="dayTabs"></div>
+      <div id="dayPlan"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Week totals (est.)</h2></div>
+      <div class="grid-3" id="weekTotals"></div>
+      <small style="display:block;margin-top:8px">Estimates summed from selected meals.</small>
+    </div>
+  </section>
+
+  <!-- =========== GROCERY =========== -->
+  <section class="section" id="sec-grocery">
+    <div class="card">
+      <div class="card-head"><h2>Grocery list</h2>
+        <div class="btn-row">
+          <button class="btn small" onclick="copyGrocery()">Copy</button>
+          <button class="btn small ghost" onclick="rebuildGrocery()">Rebuild</button>
+        </div>
+      </div>
+      <p style="margin:0 0 10px;color:var(--text-dim);font-size:13px">Auto-generated from your weekly plan. Check items off as you shop.</p>
+      <div id="groceryList"></div>
+      <hr>
+      <div class="row" style="gap:6px">
+        <input id="addItem" placeholder="Add custom item">
+        <button class="btn primary small" onclick="addManual()">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== COOKING =========== -->
+  <section class="section" id="sec-cook">
+    <div class="card">
+      <div class="card-head"><h2>Sunday Prep Flow</h2></div>
+      <ol class="steps" id="prepFlow"></ol>
+      <div class="callout warn" style="margin-top:12px">
+        <b>Food safety:</b> Cooked proteins keep ~3 days in the fridge. Freeze what you won't eat by day 3. Cool hot food before sealing. When in doubt, throw it out.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Selected meals — instructions</h2></div>
+      <div id="cookList"></div>
+    </div>
+  </section>
+
+  <!-- =========== EATING OUT =========== -->
+  <section class="section" id="sec-out">
+    <div class="card">
+      <div class="card-head"><h2>Log a restaurant meal</h2></div>
+      <div class="grid-2">
+        <div><label>Restaurant</label><input id="oRest" placeholder="e.g. Chipotle"></div>
+        <div><label>Meal name</label><input id="oMeal" placeholder="e.g. Chicken bowl"></div>
+        <div><label>Date</label><input id="oDate" type="date"></div>
+        <div><label>Calories</label><input id="oCal" type="number" inputmode="numeric"></div>
+        <div><label>Protein (g)</label><input id="oP" type="number" inputmode="numeric"></div>
+        <div><label>Carbs (g)</label><input id="oC" type="number" inputmode="numeric"></div>
+        <div><label>Fat (g)</label><input id="oF" type="number" inputmode="numeric"></div>
+        <div><label>Sodium (mg)</label><input id="oNa" type="number" inputmode="numeric"></div>
+        <div><label>Potassium (mg)</label><input id="oK" type="number" inputmode="numeric"></div>
+        <div><label>Photo</label><input id="oImg" type="file" accept="image/*" capture="environment"></div>
+      </div>
+      <div style="margin-top:10px"><label>Notes</label><textarea id="oNotes" rows="2" placeholder="How did you feel? Any swaps?"></textarea></div>
+      <div id="adviceBox"></div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn" onclick="checkAdvice()">What should I do after this meal?</button>
+        <button class="btn primary" onclick="saveOut()">Save log</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Past restaurant meals</h2></div>
+      <div id="outList"></div>
+    </div>
+  </section>
+
+  <!-- =========== DAILY LOG =========== -->
+  <section class="section" id="sec-log">
+    <div class="card">
+      <div class="card-head"><h2>Daily log</h2><input id="logDate" type="date" style="width:auto"></div>
+      <div class="grid-2">
+        <div><label>Body weight (lb)</label><input id="lWt" type="number" inputmode="decimal" step="0.1"></div>
+        <div><label>Sleep (hr)</label><input id="lSleep" type="number" inputmode="decimal" step="0.1"></div>
+        <div><label>Steps</label><input id="lSteps" type="number" inputmode="numeric"></div>
+        <div><label>Water (oz)</label><input id="lWater" type="number" inputmode="numeric"></div>
+        <div><label>Calories</label><input id="lCal" type="number" inputmode="numeric"></div>
+        <div><label>Protein (g)</label><input id="lP" type="number" inputmode="numeric"></div>
+        <div><label>Sodium (mg)</label><input id="lNa" type="number" inputmode="numeric"></div>
+        <div><label>Potassium (mg)</label><input id="lK" type="number" inputmode="numeric"></div>
+        <div><label>Energy (1-10)</label><input id="lEnergy" type="number" min="1" max="10" inputmode="numeric"></div>
+        <div><label>Digestion (1-10)</label><input id="lDig" type="number" min="1" max="10" inputmode="numeric"></div>
+        <div><label>Mirror rating (1-10)</label><input id="lMirror" type="number" min="1" max="10" inputmode="numeric"></div>
+        <div style="display:flex;align-items:end;gap:10px"><label style="margin:0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text)"><input id="lWorkout" type="checkbox" style="width:auto">Workout done</label></div>
+      </div>
+      <div style="margin-top:10px"><label>Notes</label><textarea id="lNotes" rows="2" placeholder="Wins, struggles, what you'd change..."></textarea></div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn primary full" onclick="saveLog()">Save day</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Trends (last 14 days)</h2></div>
+      <div style="margin-bottom:6px"><small>Body weight</small></div>
+      <canvas id="chartWt" height="120"></canvas>
+      <div style="margin:10px 0 6px"><small>Calories</small></div>
+      <canvas id="chartCal" height="120"></canvas>
+      <div style="margin:10px 0 6px"><small>Protein</small></div>
+      <canvas id="chartP" height="120"></canvas>
+      <div style="margin:10px 0 6px"><small>Sodium</small></div>
+      <canvas id="chartNa" height="120"></canvas>
+    </div>
+  </section>
+
+  <!-- =========== MFP WORKFLOW =========== -->
+  <section class="section" id="sec-mfp">
+    <div class="card">
+      <div class="card-head"><h2>MyFitnessPal workflow</h2></div>
+      <p style="margin:0 0 12px;color:var(--text-dim);font-size:14px">This app is your <b style="color:var(--text)">planner & habit tracker</b>. MyFitnessPal stays your <b style="color:var(--text)">source of truth</b> for exact numbers.</p>
+      <ol class="steps">
+        <li><b>Plan</b> meals for the week here. Pick from the meal bank.</li>
+        <li><b>Shop</b> at Costco using the auto-generated grocery list.</li>
+        <li><b>Prep</b> in 3-day blocks using the cooking flow.</li>
+        <li><b>Scan</b> Costco barcodes in MyFitnessPal to get exact calories, macros, sodium, potassium per serving.</li>
+        <li><b>Log</b> the day's totals in MyFitnessPal as you eat.</li>
+        <li><b>Copy</b> the final daily numbers into the Daily Log here at end of day.</li>
+        <li><b>For restaurants:</b> search the menu in MyFitnessPal first, then paste the estimate into the Eating Out logger here.</li>
+        <li><b>Judge by the week</b>, not by one meal. Consistency &gt; perfection.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Why split the tools?</h2></div>
+      <div class="callout">MFP wins on barcode database, restaurant lookups, exact macros. This app wins on bulk Costco planning, prep flow, score gamification, eating-out damage control, and physique-specific tracking (mirror, digestion, energy). Don't try to make one tool do both.</div>
+    </div>
+  </section>
+
+  <!-- =========== RULES =========== -->
+  <section class="section" id="sec-rules">
+    <div class="card">
+      <div class="card-head"><h2>Nutrition strategy rules</h2></div>
+      <div id="rulesList"></div>
+    </div>
+  </section>
+
+  <!-- =========== EXPORT =========== -->
+  <section class="section" id="sec-export">
+    <div class="card">
+      <div class="card-head"><h2>Backup & restore</h2></div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="exportData()">Export JSON</button>
+        <label class="btn" style="margin:0">Import JSON<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label>
+      </div>
+      <hr>
+      <h3 style="margin-bottom:8px">Danger zone</h3>
+      <button class="btn danger" onclick="resetApp()">Reset all data</button>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>About</h2></div>
+      <p style="margin:0;color:var(--text-dim);font-size:13px">Single-file offline app. All data stays in your browser via localStorage. Export regularly to back it up.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom tab bar -->
+<nav class="tabbar">
+  <div class="tabbar-scroll" id="tabbar"></div>
+</nav>
+
+<!-- Modal -->
+<div class="modal-back" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STATE / STORAGE
+============================================================ */
+const LS_KEY = "physique_os_v1";
+const todayStr = ()=>new Date().toISOString().slice(0,10);
+const fmt = (d)=>{const x=new Date(d);return x.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})};
+
+const DEFAULT_TARGETS = {
+  bodyWeight:175, goal:"recomp",
+  cal:1650, protein:180, carb:260, fat:75,
+  sodium:2300, potassium:3800,
+  water:100, steps:10000,
+  meals:4, trainingDays:5
+};
+
+let state = load() || {
+  targets: {...DEFAULT_TARGETS},
+  plan: blankWeek(),
+  logs: {},          // { "YYYY-MM-DD": {...} }
+  outMeals: [],      // restaurant logs
+  groceryChecked: {},// { item: bool }
+  groceryManual: [], // user-added items
+  groceryRemoved: {} // hidden auto items
+};
+
+function blankWeek(){
+  const w={};
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d=>{
+    w[d]={breakfast:null,lunch:null,dinner:null,snack:null,postWorkout:null};
+  });
+  return w;
+}
+
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function load(){ try{return JSON.parse(localStorage.getItem(LS_KEY))}catch(e){return null} }
+
+/* ============================================================
+   COSTCO FOODS DB
+============================================================ */
+const FOODS = [
+/* PROTEINS */
+{cat:"Protein",name:"Kirkland Chicken Breast",serving:"4 oz cooked",cal:130,p:26,c:0,f:3,na:75,k:330,micro:"B6, niacin, selenium",notes:["Meal-prep staple","Low sodium when bought raw"]},
+{cat:"Protein",name:"Rotisserie Chicken (Costco)",serving:"4 oz",cal:170,p:24,c:0,f:8,na:430,k:240,micro:"B vitamins",notes:["Watch sodium — brined","Great in a pinch"],warn:"Higher sodium"},
+{cat:"Protein",name:"Ground Turkey 93/7",serving:"4 oz cooked",cal:170,p:22,c:0,f:9,na:75,k:280,micro:"Zinc, B12",notes:["Versatile base","Buy 93/7 for leaner cut"]},
+{cat:"Protein",name:"Atlantic Salmon",serving:"4 oz cooked",cal:235,p:25,c:0,f:14,na:60,k:430,micro:"Omega-3, D, B12",notes:["High potassium","Anti-inflammatory"]},
+{cat:"Protein",name:"Cod / White Fish",serving:"4 oz cooked",cal:90,p:20,c:0,f:1,na:80,k:440,micro:"B12, selenium",notes:["Lean & high-K","Mild flavor"]},
+{cat:"Protein",name:"Whole Eggs",serving:"2 large",cal:140,p:12,c:1,f:10,na:140,k:130,micro:"Choline, D, B12",notes:["Cheap protein","Yolk = micros"]},
+{cat:"Protein",name:"Liquid Egg Whites",serving:"1/2 cup",cal:60,p:13,c:1,f:0,na:190,k:200,micro:"Riboflavin",notes:["Pure protein","Some sodium added"]},
+{cat:"Protein",name:"Greek Yogurt 0%",serving:"3/4 cup",cal:100,p:17,c:6,f:0,na:65,k:240,micro:"Calcium, probiotics",notes:["High protein","Use as sauce base"]},
+{cat:"Protein",name:"Cottage Cheese 1%",serving:"1/2 cup",cal:90,p:13,c:5,f:1,na:380,k:130,micro:"Calcium, B12",notes:["High protein"],warn:"High sodium — limit"},
+{cat:"Protein",name:"Whey Protein Powder",serving:"1 scoop",cal:120,p:24,c:3,f:1,na:60,k:160,micro:"BCAAs",notes:["Post-workout","Fast digesting"]},
+{cat:"Protein",name:"Canned Tuna (low-sodium)",serving:"1 can drained",cal:100,p:22,c:0,f:1,na:140,k:240,micro:"D, B12, selenium",notes:["Buy low-sodium variety","Avoid flavored"]},
+{cat:"Protein",name:"Canned Wild Salmon",serving:"3 oz",cal:120,p:17,c:0,f:5,na:240,k:280,micro:"Omega-3, calcium",notes:["Bones = calcium","Convenient"]},
+
+/* CARBS */
+{cat:"Carb",name:"Jasmine Rice",serving:"1 cup cooked",cal:200,p:4,c:45,f:0,na:0,k:55,micro:"Manganese",notes:["Fast-digesting","Big batch friendly"]},
+{cat:"Carb",name:"Brown Rice",serving:"1 cup cooked",cal:215,p:5,c:45,f:2,na:10,k:85,micro:"Magnesium, fiber",notes:["More fiber","Slower digesting"]},
+{cat:"Carb",name:"Sweet Potato",serving:"1 medium (5oz)",cal:115,p:2,c:27,f:0,na:40,k:540,micro:"Vit A, C, K, B6",notes:["High potassium","Great pre-workout"]},
+{cat:"Carb",name:"Russet Potato",serving:"1 medium (6oz)",cal:165,p:4,c:37,f:0,na:25,k:925,micro:"C, B6",notes:["Highest potassium per cal","Skin = fiber"]},
+{cat:"Carb",name:"Old Fashioned Oats",serving:"1/2 cup dry",cal:150,p:5,c:27,f:3,na:0,k:160,micro:"Magnesium, beta-glucan",notes:["Breakfast base","Cheap"]},
+{cat:"Carb",name:"Whole Grain Wraps",serving:"1 wrap",cal:130,p:5,c:21,f:3,na:280,k:75,micro:"Fiber",notes:["Easy lunch"],warn:"Check sodium"},
+{cat:"Carb",name:"Quinoa",serving:"1 cup cooked",cal:220,p:8,c:39,f:4,na:13,k:320,micro:"Iron, magnesium",notes:["Complete protein","Optional rotation"]},
+{cat:"Carb",name:"Bananas",serving:"1 medium",cal:105,p:1,c:27,f:0,na:1,k:420,micro:"B6, C",notes:["Pre-workout","High K"]},
+{cat:"Carb",name:"Mixed Berries (frozen)",serving:"1 cup",cal:70,p:1,c:17,f:0,na:0,k:110,micro:"C, antioxidants",notes:["Smoothies","Yogurt topping"]},
+{cat:"Carb",name:"Oranges",serving:"1 medium",cal:65,p:1,c:16,f:0,na:0,k:240,micro:"Vit C, folate",notes:["Snack","Hydrating"]},
+
+/* FATS */
+{cat:"Fat",name:"Avocado",serving:"1/2 medium",cal:160,p:2,c:9,f:15,na:7,k:485,micro:"Folate, K, fiber",notes:["High K","Healthy fats"]},
+{cat:"Fat",name:"Extra Virgin Olive Oil",serving:"1 tbsp",cal:120,p:0,c:0,f:14,na:0,k:0,micro:"Vit E, polyphenols",notes:["Use cold or low-heat","Quality matters"]},
+{cat:"Fat",name:"Almonds",serving:"1 oz (~23)",cal:165,p:6,c:6,f:14,na:0,k:210,micro:"Vit E, magnesium",notes:["Portion control","Snack"]},
+{cat:"Fat",name:"Walnuts",serving:"1 oz (~14 halves)",cal:185,p:4,c:4,f:18,na:0,k:125,micro:"Omega-3 (ALA)",notes:["Brain food","Great in oats"]},
+{cat:"Fat",name:"Chia Seeds",serving:"1 tbsp",cal:60,p:2,c:5,f:4,na:0,k:45,micro:"Omega-3, fiber",notes:["Add to oats/yogurt","Hydrate before eating"]},
+{cat:"Fat",name:"Natural Peanut Butter",serving:"2 tbsp",cal:190,p:8,c:7,f:16,na:0,k:200,micro:"Niacin, magnesium",notes:["No-sugar version","Easy in oats"]},
+
+/* MICRO / VEG */
+{cat:"Veg",name:"Baby Spinach",serving:"2 cups raw",cal:15,p:2,c:2,f:0,na:50,k:340,micro:"Vit K, folate, iron, mag",notes:["Throw into anything","Wilts fast"]},
+{cat:"Veg",name:"Broccoli",serving:"1 cup cooked",cal:55,p:4,c:11,f:0,na:65,k:460,micro:"Vit C, K, sulforaphane",notes:["Roast at 425","Hits multiple micros"]},
+{cat:"Veg",name:"Brussels Sprouts",serving:"1 cup cooked",cal:55,p:4,c:11,f:0,na:25,k:495,micro:"Vit K, C, fiber",notes:["Roast crispy","Great with balsamic"]},
+{cat:"Veg",name:"White Mushrooms",serving:"1 cup cooked",cal:35,p:4,c:5,f:0,na:5,k:550,micro:"D (UV-treated), selenium",notes:["High K","Sauté with garlic"]},
+{cat:"Veg",name:"Bell Peppers",serving:"1 medium",cal:30,p:1,c:7,f:0,na:5,k:250,micro:"Vit C, A",notes:["Raw or roasted","Adds color"]},
+{cat:"Veg",name:"Cherry Tomatoes",serving:"1 cup",cal:25,p:1,c:6,f:0,na:7,k:350,micro:"Lycopene, C",notes:["Roast for sweetness"]},
+{cat:"Veg",name:"Black Beans (low-sodium)",serving:"1/2 cup cooked",cal:115,p:8,c:20,f:0,na:5,k:400,micro:"Folate, fiber",notes:["Buy no-salt-added","Rinse canned"]},
+{cat:"Veg",name:"Lentils",serving:"1/2 cup cooked",cal:115,p:9,c:20,f:0,na:2,k:365,micro:"Folate, iron, fiber",notes:["Cheap protein","Slow digesting"]},
+
+/* FLAVOR */
+{cat:"Flavor",name:"Lime",serving:"1 lime",cal:20,p:0,c:7,f:0,na:1,k:70,micro:"Vit C",notes:["Best finisher"]},
+{cat:"Flavor",name:"Lemon",serving:"1 lemon",cal:17,p:1,c:5,f:0,na:1,k:80,micro:"Vit C",notes:["Brightens fish & chicken"]},
+{cat:"Flavor",name:"Garlic",serving:"1 clove",cal:5,p:0,c:1,f:0,na:0,k:12,micro:"Allicin",notes:["Use fresh","Roast whole heads"]},
+{cat:"Flavor",name:"Fresh Ginger",serving:"1 tsp grated",cal:2,p:0,c:0,f:0,na:0,k:8,micro:"Anti-inflammatory",notes:["Stir-fries, marinades"]},
+{cat:"Flavor",name:"Cilantro / Parsley / Basil",serving:"1/4 cup",cal:1,p:0,c:0,f:0,na:5,k:30,micro:"Vit K, A",notes:["Use fresh, finish dishes"]},
+{cat:"Flavor",name:"Chili Flakes / Paprika / Cumin / Curry",serving:"1 tsp",cal:7,p:0,c:1,f:0,na:1,k:25,micro:"Antioxidants",notes:["Build flavor without salt"]},
+{cat:"Flavor",name:"Black Pepper",serving:"1 tsp",cal:6,p:0,c:1,f:0,na:1,k:30,micro:"Piperine",notes:["Always fresh ground"]},
+{cat:"Flavor",name:"Vinegar (rice/balsamic/apple cider)",serving:"1 tbsp",cal:5,p:0,c:1,f:0,na:0,k:5,micro:"-",notes:["Acid > salt"]},
+{cat:"Flavor",name:"Low-Sodium Salsa",serving:"2 tbsp",cal:10,p:0,c:2,f:0,na:60,k:60,micro:"Lycopene",notes:["Read label — vary widely"]},
+{cat:"Flavor",name:"Coconut Aminos",serving:"1 tsp",cal:5,p:0,c:1,f:0,na:90,k:0,micro:"-",notes:["Lower-sodium soy alt","Still some sodium"]},
+{cat:"Flavor",name:"Hot Sauce",serving:"1 tsp",cal:0,p:0,c:0,f:0,na:120,k:5,micro:"Capsaicin",notes:["Sodium adds up fast"],warn:"Watch sodium"},
+];
+
+const FOOD_CATS = ["All","Protein","Carb","Fat","Veg","Flavor"];
+
+/* ============================================================
+   MEAL BANK (25+ meals)
+============================================================ */
+const MEALS = [
+{id:"m1",name:"Lemon Garlic Chicken Rice Bowl",flavor:"Mediterranean",bestFor:["lunch","dinner","high-protein"],time:25,
+  ing:["6 oz chicken breast","1 cup jasmine rice","1 cup broccoli","1 lemon","2 cloves garlic","1 tsp olive oil","Pepper, paprika"],
+  prep:"Marinate chicken in lemon juice + garlic + paprika 10 min. Sear 4 min/side. Steam broccoli. Plate over rice, drizzle pan juices + zest.",
+  store:"3 days fridge in glass containers. Reheat 60-90s.",
+  cal:520,p:48,c:55,fa:9,na:280,k:1100,micro:"Vit C, K, B6, selenium"},
+{id:"m2",name:"Greek Chicken Potato Plate",flavor:"Mediterranean",bestFor:["dinner","high-potassium"],time:35,
+  ing:["6 oz chicken thigh (trimmed) or breast","1 medium potato","1 cup spinach","Lemon, oregano, garlic, olive oil"],
+  prep:"Roast cubed potato 425°F 25 min. Pan-sear chicken with oregano, lemon, garlic. Wilt spinach in pan after.",
+  store:"3 days fridge.",
+  cal:540,p:42,c:48,fa:14,na:220,k:1700,micro:"K, vit C, folate"},
+{id:"m3",name:"Turkey Taco Rice Bowl",flavor:"Mexican",bestFor:["lunch","dinner"],time:25,
+  ing:["5 oz ground turkey","3/4 cup rice","1/2 avocado","1/4 cup low-sodium salsa","Cumin, chili, garlic, lime"],
+  prep:"Brown turkey with cumin/chili/garlic. Plate over rice with salsa and sliced avocado. Squeeze lime.",
+  store:"3 days. Add avocado fresh.",
+  cal:560,p:38,c:50,fa:18,na:340,k:1150,micro:"K, B6, folate"},
+{id:"m4",name:"Salmon Sweet Potato Bowl",flavor:"Mediterranean",bestFor:["dinner","post-workout"],time:30,
+  ing:["5 oz salmon","1 medium sweet potato","1 cup broccoli","Lemon, dill, olive oil, pepper"],
+  prep:"Roast cubed sweet potato 425°F 25 min. Pan-sear salmon 3 min/side, finish with lemon + dill. Steam broccoli.",
+  store:"2-3 days max for salmon.",
+  cal:550,p:35,c:45,fa:22,na:200,k:1700,micro:"Omega-3, vit A, K"},
+{id:"m5",name:"Spicy Chicken Avocado Bowl",flavor:"Mexican",bestFor:["lunch","dinner"],time:25,
+  ing:["6 oz chicken","3/4 cup rice","1/2 avocado","1/2 bell pepper","Hot sauce (light), lime, garlic, chili"],
+  prep:"Marinate chicken in lime, garlic, chili. Sear. Sauté peppers. Plate over rice with avocado. Light hot sauce.",
+  store:"3 days. Avocado fresh.",
+  cal:570,p:46,c:52,fa:16,na:300,k:1250,micro:"K, vit C, B6"},
+{id:"m6",name:"Turkey Burger Bowl",flavor:"American",bestFor:["dinner","high-protein"],time:20,
+  ing:["6 oz ground turkey patty","1 medium potato (smashed/roasted)","2 cups spinach","1/2 tomato","Pepper, garlic, mustard"],
+  prep:"Form patty, season w/ pepper + garlic. Pan-sear 4 min/side. Roast smashed potato. Plate over spinach.",
+  store:"3 days.",
+  cal:560,p:46,c:42,fa:16,na:240,k:1850,micro:"K, vit K, A"},
+{id:"m7",name:"Mediterranean Salmon Bowl",flavor:"Mediterranean",bestFor:["lunch","dinner"],time:30,
+  ing:["5 oz salmon","3/4 cup quinoa","1 cup cherry tomatoes","1/2 cucumber","Lemon, olive oil, parsley, garlic"],
+  prep:"Roast salmon 400°F 12 min. Halve tomatoes, dice cucumber. Toss quinoa with lemon, oil, parsley. Top with salmon.",
+  store:"2-3 days.",
+  cal:580,p:36,c:50,fa:22,na:170,k:1450,micro:"Omega-3, K, lycopene"},
+{id:"m8",name:"Egg White Spinach Potato Scramble",flavor:"Savory breakfast",bestFor:["breakfast","high-protein"],time:15,
+  ing:["1/2 cup egg whites","1 whole egg","1 cup spinach","1 small potato","Pepper, garlic powder"],
+  prep:"Cube + pan-fry potato with garlic. Add spinach to wilt. Pour eggs and scramble.",
+  store:"2 days, reheat short.",
+  cal:340,p:24,c:32,fa:11,na:430,k:1300,micro:"Choline, K, folate"},
+{id:"m9",name:"Greek Yogurt Berry Protein Bowl",flavor:"Sweet breakfast",bestFor:["breakfast","snack","post-workout"],time:5,
+  ing:["1 cup Greek yogurt 0%","1 cup mixed berries","1 scoop whey","1 tbsp chia","1 tbsp PB"],
+  prep:"Stir whey into yogurt. Top with berries, chia, PB.",
+  store:"Make fresh.",
+  cal:430,p:48,c:36,fa:11,na:175,k:780,micro:"Calcium, antioxidants"},
+{id:"m10",name:"Banana Peanut Butter Protein Oats",flavor:"Sweet breakfast",bestFor:["breakfast","post-workout"],time:10,
+  ing:["1/2 cup oats","1 banana","2 tbsp PB","1 scoop whey","Cinnamon"],
+  prep:"Cook oats with water + cinnamon. Stir in whey off heat. Top with sliced banana + PB.",
+  store:"3 days fridge, eat cold or reheat.",
+  cal:560,p:34,c:65,fa:20,na:130,k:920,micro:"Magnesium, B6, fiber"},
+{id:"m11",name:"Chicken Fajita Rice Bowl",flavor:"Mexican",bestFor:["lunch","dinner"],time:25,
+  ing:["6 oz chicken","3/4 cup rice","1 bell pepper","1/2 onion","Cumin, chili, garlic, lime"],
+  prep:"Slice chicken + peppers + onion. Sear with cumin/chili/garlic. Serve over rice, lime on top.",
+  store:"3 days.",
+  cal:520,p:46,c:55,fa:8,na:160,k:980,micro:"Vit C, B6"},
+{id:"m12",name:"Low-Sodium Teriyaki Chicken Bowl",flavor:"Asian",bestFor:["lunch","dinner"],time:25,
+  ing:["6 oz chicken","3/4 cup rice","1 cup broccoli","Coconut aminos, ginger, garlic, rice vinegar, chili"],
+  prep:"Sauce: 2 tbsp aminos + 1 tsp vinegar + grated ginger + garlic + chili. Stir-fry chicken + broccoli, glaze.",
+  store:"3 days.",
+  cal:530,p:48,c:54,fa:7,na:540,k:1080,micro:"Vit C, K, ginger compounds"},
+{id:"m13",name:"Turkey Marinara Rice Bowl",flavor:"Italian",bestFor:["lunch","dinner"],time:25,
+  ing:["5 oz ground turkey","3/4 cup rice","1/2 cup low-sodium marinara","2 cups spinach","Garlic, basil, chili flakes"],
+  prep:"Brown turkey with garlic. Add marinara, simmer. Wilt spinach in. Serve over rice with basil.",
+  store:"3-4 days.",
+  cal:540,p:38,c:60,fa:10,na:480,k:1200,micro:"Lycopene, vit K"},
+{id:"m14",name:"Chicken Avocado Wrap",flavor:"Mediterranean",bestFor:["lunch"],time:10,
+  ing:["1 whole grain wrap","5 oz chicken","1/4 avocado","2 cups spinach","1 tbsp Greek yogurt","Lemon, garlic"],
+  prep:"Mash avocado + yogurt + lemon + garlic as spread. Layer chicken + spinach. Roll tight.",
+  store:"1-2 days, wrap separately.",
+  cal:430,p:42,c:30,fa:14,na:480,k:780,micro:"Folate, K"},
+{id:"m15",name:"Sweet Potato Turkey Hash",flavor:"Savory breakfast",bestFor:["breakfast","dinner"],time:25,
+  ing:["5 oz ground turkey","1 sweet potato","1/2 bell pepper","2 cups spinach","Cumin, paprika, garlic"],
+  prep:"Cube + roast/pan-fry sweet potato. Brown turkey with spices. Combine with peppers + wilted spinach.",
+  store:"3 days.",
+  cal:430,p:34,c:38,fa:14,na:170,k:1450,micro:"Vit A, C, K"},
+{id:"m16",name:"Salmon Avocado Rice Bowl",flavor:"Asian",bestFor:["lunch","dinner"],time:25,
+  ing:["5 oz salmon","3/4 cup rice","1/2 avocado","1/2 cucumber","Coconut aminos, ginger, sesame, lime"],
+  prep:"Pan-sear or bake salmon. Plate over rice with sliced avocado + cucumber. Drizzle aminos + lime + ginger.",
+  store:"2 days, salmon fresh.",
+  cal:600,p:34,c:55,fa:24,na:340,k:1400,micro:"Omega-3, K, folate"},
+{id:"m17",name:"Chicken Broccoli Mushroom Bowl",flavor:"Asian",bestFor:["lunch","dinner","high-potassium"],time:25,
+  ing:["6 oz chicken","3/4 cup rice","1 cup broccoli","1 cup mushrooms","Garlic, ginger, aminos, chili"],
+  prep:"Sear chicken. Stir-fry mushrooms then broccoli with garlic/ginger. Combine over rice with light aminos + chili.",
+  store:"3 days.",
+  cal:530,p:50,c:55,fa:6,na:380,k:1700,micro:"K, vit D (mushrooms), C"},
+{id:"m18",name:"Steak Potato Spinach Plate",flavor:"American",bestFor:["dinner","post-workout"],time:25,
+  ing:["5 oz lean sirloin","1 medium potato","2 cups spinach","Garlic, pepper, olive oil"],
+  prep:"Sear steak 3 min/side, rest. Roast potato. Sauté spinach with garlic.",
+  store:"2-3 days.",
+  cal:560,p:42,c:38,fa:22,na:160,k:1900,micro:"Iron, B12, K"},
+{id:"m19",name:"Tuna Avocado Rice Bowl",flavor:"Asian-light",bestFor:["lunch","high-protein"],time:10,
+  ing:["1 can low-sodium tuna","3/4 cup rice","1/2 avocado","1/2 cucumber","Lime, sesame, chili, aminos (light)"],
+  prep:"Flake tuna. Plate over rice with avocado + cucumber. Drizzle lime + chili + light aminos.",
+  store:"1-2 days.",
+  cal:480,p:34,c:50,fa:14,na:280,k:1050,micro:"Omega-3, K"},
+{id:"m20",name:"Cottage Cheese Fruit Bowl",flavor:"Sweet snack",bestFor:["snack","breakfast"],time:5,
+  ing:["1/2 cup cottage cheese","1 cup berries","1 tbsp chia","Cinnamon"],
+  prep:"Combine. Top with chia + cinnamon.",
+  store:"2 days.",
+  cal:230,p:18,c:24,fa:5,na:380,k:380,micro:"Calcium, antioxidants",
+  warn:"Cottage cheese is sodium-heavy"},
+{id:"m21",name:"High-Potassium Smoothie",flavor:"Sweet",bestFor:["breakfast","post-workout","snack"],time:5,
+  ing:["1 banana","1 cup spinach","1 scoop whey","1 tbsp PB","1 cup unsweetened almond milk","Ice"],
+  prep:"Blend until smooth.",
+  store:"Make fresh.",
+  cal:380,p:30,c:38,fa:14,na:240,k:1200,micro:"K, mag, B6"},
+{id:"m22",name:"Turkey Chili",flavor:"Mexican-American",bestFor:["lunch","dinner","batch"],time:45,
+  ing:["1 lb ground turkey","1 can low-sodium black beans","1 can no-salt diced tomatoes","1 onion","2 bell peppers","Cumin, chili, garlic, paprika"],
+  prep:"Brown turkey. Add veg + spices, sauté. Add beans + tomatoes, simmer 25 min. Makes 4 servings.",
+  store:"4 days fridge, freezes well.",
+  cal:380,p:34,c:32,fa:11,na:280,k:1350,micro:"K, fiber, lycopene"},
+{id:"m23",name:"Chicken Pesto Rice Bowl (light)",flavor:"Italian",bestFor:["lunch","dinner"],time:20,
+  ing:["6 oz chicken","3/4 cup rice","1 tbsp pesto (light)","1 cup cherry tomatoes","2 cups spinach","Lemon"],
+  prep:"Sear chicken. Toss rice with pesto + lemon. Top with chicken, halved tomatoes, spinach.",
+  store:"3 days.",
+  cal:540,p:46,c:52,fa:13,na:380,k:1100,micro:"Lycopene, vit K"},
+{id:"m24",name:"Garlic Lime Shrimp Rice Bowl",flavor:"Mexican-Asian fusion",bestFor:["lunch","dinner"],time:15,
+  ing:["6 oz shrimp","3/4 cup rice","1 bell pepper","1/2 avocado","Lime, garlic, chili, cilantro"],
+  prep:"Sauté shrimp 2 min/side with garlic + chili. Squeeze lime. Plate over rice with peppers + avocado + cilantro.",
+  store:"2 days.",
+  cal:480,p:38,c:55,fa:11,na:520,k:850,micro:"B12, selenium, K"},
+{id:"m25",name:"Breakfast Burrito Bowl",flavor:"Mexican breakfast",bestFor:["breakfast","high-protein"],time:15,
+  ing:["3 whole eggs","1/4 cup egg whites","1 small potato","1/2 bell pepper","1/4 avocado","Low-sodium salsa, cumin"],
+  prep:"Cube + pan-fry potato. Add peppers. Pour eggs, scramble. Top with avocado + salsa.",
+  store:"2 days.",
+  cal:480,p:30,c:35,fa:22,na:400,k:1300,micro:"Choline, K, vit A"},
+{id:"m26",name:"Brussels Sprouts Chicken Plate",flavor:"American",bestFor:["dinner","high-potassium"],time:30,
+  ing:["6 oz chicken","2 cups Brussels sprouts","1 sweet potato","Olive oil, balsamic, garlic"],
+  prep:"Halve sprouts, toss with oil + garlic, roast 425°F 22 min. Roast sweet potato cubes alongside. Sear chicken.",
+  store:"3 days.",
+  cal:520,p:46,c:48,fa:13,na:160,k:1900,micro:"K, C, fiber"},
+{id:"m27",name:"Cod Lemon Herb Plate",flavor:"Mediterranean",bestFor:["dinner"],time:20,
+  ing:["6 oz cod","1 medium potato","2 cups spinach","Lemon, garlic, parsley, olive oil"],
+  prep:"Bake cod 400°F 12 min with lemon + garlic + parsley. Roast or boil potato. Sauté spinach.",
+  store:"2 days.",
+  cal:430,p:42,c:42,fa:9,na:200,k:2000,micro:"K, B12, vit C"},
+];
+
+/* ============================================================
+   RULES
+============================================================ */
+const RULES = [
+  "Prioritize protein every meal. Aim for 0.8–1g per lb body weight daily.",
+  "Keep sodium under ~2,300 mg/day on most days. Push higher only on heavy training/sweaty days.",
+  "Hit potassium from food first: potatoes, sweet potatoes, bananas, avocado, spinach, beans, yogurt, salmon.",
+  "Don't rely on potassium supplements. Food delivers it with cofactors.",
+  "Use sauces carefully — sodium hides there. Default to citrus, vinegar, herbs, garlic, ginger, chili.",
+  "Build flavor with acid + heat + aromatics, not salt.",
+  "Meal prep in 3-day blocks. Day 4–7 chicken degrades fast and texture matters.",
+  "Keep 1–2 flexible eating-out meals per week. Realistic > perfect.",
+  "Judge the week, not the meal. One high-sodium dinner doesn't ruin anything.",
+  "Drink water aggressively, especially when sodium intake is higher than usual.",
+  "Vary flavor profiles weekly: rotate Mediterranean → Mexican → Asian → American so you don't quit.",
+  "Use MyFitnessPal for exact numbers. Use this app for the system around them."
+];
+
+/* ============================================================
+   PREP FLOW
+============================================================ */
+const PREP_FLOW = [
+  "Start carbs first: rice cooker on, potatoes/sweet potatoes in oven at 425°F.",
+  "Trim and season proteins while carbs cook.",
+  "Sear/bake proteins in waves. Don't crowd the pan — steam = no crust.",
+  "Chop veg: peppers, onions, broccoli, spinach. Bag separately.",
+  "Make 1–2 sauces (lemon-garlic-yogurt, lime-chili, ginger-aminos).",
+  "Cool everything 15 min before sealing — condensation = soggy reheat.",
+  "Portion into glass containers by meal. Label with date + day.",
+  "Day 1–3 in fridge. Anything for day 4+ goes in the freezer."
+];
+
+/* ============================================================
+   RENDER
+============================================================ */
+const TABS = [
+  {id:"dash",   ic:"●", lbl:"Today"},
+  {id:"plan",   ic:"▦", lbl:"Plan"},
+  {id:"meals",  ic:"◆", lbl:"Meals"},
+  {id:"foods",  ic:"☷", lbl:"Foods"},
+  {id:"grocery",ic:"✓", lbl:"Grocery"},
+  {id:"cook",   ic:"♨", lbl:"Cook"},
+  {id:"out",    ic:"☆", lbl:"Out"},
+  {id:"log",    ic:"≡", lbl:"Log"},
+  {id:"targets",ic:"⚙", lbl:"Targets"},
+  {id:"mfp",    ic:"↔", lbl:"MFP"},
+  {id:"rules",  ic:"§", lbl:"Rules"},
+  {id:"export", ic:"⇅", lbl:"Backup"},
+];
+function renderTabs(){
+  const b=document.getElementById("tabbar");
+  b.innerHTML = TABS.map(t=>`<button class="tabbtn" data-id="${t.id}" onclick="go('${t.id}')"><span class="ic">${t.ic}</span>${t.lbl}</button>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("sec-"+id).classList.add("active");
+  document.querySelectorAll(".tabbtn").forEach(b=>b.classList.toggle("active", b.dataset.id===id));
+  if(id==="log") renderLogPage();
+  if(id==="dash") renderDash();
+  if(id==="targets") renderTargets();
+  if(id==="foods") renderFoods();
+  if(id==="meals") renderMeals();
+  if(id==="plan") renderPlan();
+  if(id==="grocery") renderGrocery();
+  if(id==="cook") renderCook();
+  if(id==="out") renderOut();
+  if(id==="rules") renderRules();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ---------- Dashboard ---------- */
+function renderDash(){
+  const today = todayStr();
+  document.getElementById("todayPill").textContent = fmt(today);
+  document.getElementById("scoreDate").textContent = fmt(today);
+  const log = state.logs[today] || {};
+  const t = state.targets;
+
+  // Stats
+  const stats = [
+    {lbl:"Calories",  val:log.cal||0,  tgt:t.cal,    unit:""},
+    {lbl:"Protein",   val:log.p||0,    tgt:t.protein,unit:"g"},
+    {lbl:"Sodium",    val:log.na||0,   tgt:t.sodium, unit:"mg", inverse:true},
+    {lbl:"Potassium", val:log.k||0,    tgt:t.potassium,unit:"mg"},
+    {lbl:"Water",     val:log.water||0,tgt:t.water,  unit:"oz"},
+    {lbl:"Steps",     val:log.steps||0,tgt:t.steps,  unit:""},
+  ];
+  document.getElementById("targetStats").innerHTML = stats.map(s=>{
+    const pct = Math.min(100, Math.round((s.val/(s.tgt||1))*100));
+    let cls = "";
+    if(s.inverse){ cls = s.val>s.tgt?"bad":(s.val>s.tgt*0.85?"warn":"good"); }
+    else { cls = pct>=90?"good":(pct>=60?"warn":""); }
+    const barCls = s.inverse ? (s.val>s.tgt?"bad":(s.val>s.tgt*0.85?"warn":"good")) : (pct>=90?"good":(pct>=60?"warn":""));
+    return `<div class="stat ${cls}">
+      <div class="lbl">${s.lbl}${s.inverse?" (limit)":""}</div>
+      <div class="val">${s.val}<span style="font-size:13px;color:var(--text-faint);font-weight:500">/${s.tgt}${s.unit}</span></div>
+      <div class="bar ${barCls}"><span style="width:${Math.min(100,pct)}%"></span></div>
+    </div>`;
+  }).join("");
+
+  // Today's meals from plan
+  const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()];
+  const planDay = state.plan[day] || {};
+  const slots = ["breakfast","lunch","dinner","snack","postWorkout"];
+  log.mealsDone = log.mealsDone || {};
+  const ml = document.getElementById("todayMeals");
+  const items = slots.filter(s=>planDay[s]).map(s=>{
+    const meal = MEALS.find(m=>m.id===planDay[s]);
+    if(!meal) return "";
+    const done = !!log.mealsDone[s];
+    return `<li class="${done?'done':''}" onclick="toggleMealDone('${s}')">
+      <span class="box">✓</span>
+      <span class="lbl">${meal.name} <span class="meta">· ${s}</span></span>
+      <span class="meta">${meal.cal} kcal</span>
+    </li>`;
+  }).join("");
+  ml.innerHTML = items || `<div class="empty">No meals planned for ${day}. <button class="btn small ghost" onclick="go('plan')">Plan day →</button></div>`;
+
+  // Score
+  renderScore(log, t);
+}
+function toggleMealDone(slot){
+  const today = todayStr();
+  state.logs[today] = state.logs[today] || {};
+  state.logs[today].mealsDone = state.logs[today].mealsDone || {};
+  state.logs[today].mealsDone[slot] = !state.logs[today].mealsDone[slot];
+  save(); renderDash();
+}
+function renderScore(log,t){
+  const checks = [
+    {k:"protein", lbl:"Protein hit", on: (log.p||0) >= t.protein*0.9 },
+    {k:"cal",     lbl:"Calories on target", on: log.cal && Math.abs(log.cal - t.cal) <= t.cal*0.10 },
+    {k:"na",      lbl:"Sodium under limit", on: (log.na||0) > 0 && (log.na||9999) <= t.sodium },
+    {k:"k",       lbl:"Potassium hit", on: (log.k||0) >= t.potassium*0.85 },
+    {k:"workout", lbl:"Workout done", on: !!log.workout },
+    {k:"water",   lbl:"Water hit", on: (log.water||0) >= t.water*0.9 },
+    {k:"sleep",   lbl:"Sleep entered", on: !!log.sleep && log.sleep > 0 },
+  ];
+  const score = Math.round((checks.filter(c=>c.on).length / checks.length) * 100);
+  document.getElementById("scoreNum").innerHTML = `${score}<small>/100</small>`;
+  const ring = document.getElementById("scoreRing");
+  const circ = 289;
+  ring.style.strokeDashoffset = circ - (circ * score/100);
+  document.getElementById("scoreChecks").innerHTML = checks.map(c=>
+    `<div class="ck ${c.on?'on':''}"><span class="b">✓</span>${c.lbl}</div>`
+  ).join("");
+}
+
+/* ---------- Targets ---------- */
+function renderTargets(){
+  const t = state.targets;
+  const fields = [
+    ["bodyWeight","Body weight (lb)","number"],
+    ["goal","Goal","select",["cut","recomp","lean"]],
+    ["cal","Daily calories","number"],
+    ["protein","Protein (g)","number"],
+    ["carb","Carbs (g)","number"],
+    ["fat","Fat (g)","number"],
+    ["sodium","Sodium limit (mg)","number"],
+    ["potassium","Potassium goal (mg)","number"],
+    ["water","Water (oz)","number"],
+    ["steps","Steps","number"],
+    ["meals","Meals/day","number"],
+    ["trainingDays","Training days/wk","number"],
+  ];
+  document.getElementById("targetForm").innerHTML = fields.map(([k,lbl,type,opts])=>{
+    if(type==="select"){
+      return `<div><label>${lbl}</label><select id="t_${k}">${opts.map(o=>`<option value="${o}" ${t[k]===o?'selected':''}>${o}</option>`).join("")}</select></div>`;
+    }
+    return `<div><label>${lbl}</label><input id="t_${k}" type="number" inputmode="numeric" value="${t[k]??""}"></div>`;
+  }).join("");
+}
+function saveTargets(){
+  const t = state.targets;
+  ["bodyWeight","cal","protein","carb","fat","sodium","potassium","water","steps","meals","trainingDays"].forEach(k=>{
+    const v = parseFloat(document.getElementById("t_"+k).value);
+    if(!isNaN(v)) t[k] = v;
+  });
+  t.goal = document.getElementById("t_goal").value;
+  save(); toast("Targets saved");
+}
+function applyPreset(g){
+  const w = state.targets.bodyWeight || 175;
+  const p = Math.round(w * 1);
+  let cal;
+  if(g==="cut") cal = Math.round(w*12);
+  else if(g==="recomp") cal = Math.round(w*14);
+  else cal = Math.round(w*16);
+  const fat = Math.round((cal*0.25)/9);
+  const carb = Math.round((cal - p*4 - fat*9)/4);
+  state.targets = {...state.targets, goal:g, cal, protein:p, fat, carb};
+  save(); renderTargets(); toast(g+" preset applied");
+}
+
+/* ---------- Foods ---------- */
+let foodCat = "All";
+function renderFoodChips(){
+  document.getElementById("foodChips").innerHTML = FOOD_CATS.map(c=>
+    `<button class="chip ${c===foodCat?'active':''}" onclick="foodCat='${c}';renderFoodChips();renderFoods()">${c}</button>`
+  ).join("");
+}
+function renderFoods(){
+  renderFoodChips();
+  const q = (document.getElementById("foodSearch")?.value||"").toLowerCase();
+  const list = FOODS.filter(f=>(foodCat==="All"||f.cat===foodCat)&&(!q||f.name.toLowerCase().includes(q)||f.micro.toLowerCase().includes(q)));
+  document.getElementById("foodList").innerHTML = list.map(f=>`
+    <div class="list-item tap" onclick='showFood(${JSON.stringify(f.name).replace(/'/g,"&apos;")})'>
+      <div class="row spread">
+        <div class="name">${f.name}</div>
+        <small>${f.cat}</small>
+      </div>
+      <div class="desc">${f.serving} · ${f.cal} kcal · P${f.p} C${f.c} F${f.f}</div>
+      <div class="row macros">
+        <span>Na <b>${f.na}mg</b></span>
+        <span>K <b>${f.k}mg</b></span>
+      </div>
+      <div style="margin-top:6px">
+        ${(f.notes||[]).map(n=>`<span class="tag">${n}</span>`).join("")}
+        ${f.warn?`<span class="tag warn">${f.warn}</span>`:""}
+        ${f.k>=400?`<span class="tag good">High K</span>`:""}
+      </div>
+    </div>
+  `).join("") || `<div class="empty">No matches.</div>`;
+}
+function showFood(name){
+  const f = FOODS.find(x=>x.name===name); if(!f) return;
+  openModal(`<div class="modal-head"><h2>${f.name}</h2><button class="x" onclick="closeModal()">×</button></div>
+    <p style="color:var(--text-dim);margin:0 0 10px">${f.cat} · Serving: <b style="color:var(--text)">${f.serving}</b></p>
+    <div class="grid-3">
+      <div class="stat"><div class="lbl">kcal</div><div class="val">${f.cal}</div></div>
+      <div class="stat"><div class="lbl">Protein</div><div class="val">${f.p}<span style="font-size:13px"> g</span></div></div>
+      <div class="stat"><div class="lbl">Carbs</div><div class="val">${f.c}<span style="font-size:13px"> g</span></div></div>
+      <div class="stat"><div class="lbl">Fat</div><div class="val">${f.f}<span style="font-size:13px"> g</span></div></div>
+      <div class="stat ${f.na>300?'warn':''}"><div class="lbl">Sodium</div><div class="val">${f.na}<span style="font-size:13px"> mg</span></div></div>
+      <div class="stat ${f.k>=400?'good':''}"><div class="lbl">Potassium</div><div class="val">${f.k}<span style="font-size:13px"> mg</span></div></div>
+    </div>
+    <div style="margin-top:14px"><h3>Key micronutrients</h3><p style="color:var(--text-dim);margin:0">${f.micro}</p></div>
+    <div style="margin-top:14px"><h3>Notes</h3>${(f.notes||[]).map(n=>`<span class="tag">${n}</span>`).join("")}${f.warn?`<span class="tag warn">${f.warn}</span>`:""}</div>
+    <div class="callout warn" style="margin-top:14px">Numbers are estimates. Scan the label in MyFitnessPal for the exact figure.</div>
+  `);
+}
+
+/* ---------- Meals ---------- */
+let mealFilter = "All";
+const MEAL_FILTERS = ["All","Breakfast","Lunch","Dinner","Snack","Post-workout","High-protein","High-potassium","Mediterranean","Mexican","Asian","Italian","American"];
+function renderMealChips(){
+  document.getElementById("mealChips").innerHTML = MEAL_FILTERS.map(c=>
+    `<button class="chip ${c===mealFilter?'active':''}" onclick="mealFilter='${c}';renderMealChips();renderMeals()">${c}</button>`
+  ).join("");
+}
+function mealMatches(m, f){
+  if(f==="All") return true;
+  const fl = f.toLowerCase();
+  if(m.flavor.toLowerCase().includes(fl)) return true;
+  if((m.bestFor||[]).some(b=>b.toLowerCase().includes(fl.replace("-workout","-workout").replace("post-workout","post-workout")))) return true;
+  return false;
+}
+function renderMeals(){
+  renderMealChips();
+  const q = (document.getElementById("mealSearch")?.value||"").toLowerCase();
+  const list = MEALS.filter(m=>mealMatches(m,mealFilter)&&(!q||m.name.toLowerCase().includes(q)||m.flavor.toLowerCase().includes(q)));
+  document.getElementById("mealCount").textContent = `${list.length} of ${MEALS.length}`;
+  document.getElementById("mealList").innerHTML = list.map(m=>`
+    <div class="list-item tap" onclick='showMeal("${m.id}")'>
+      <div class="row spread"><div class="name">${m.name}</div><small>${m.time} min</small></div>
+      <div class="desc">${m.flavor} · ${(m.bestFor||[]).join(" · ")}</div>
+      <div class="row macros">
+        <span>kcal <b>${m.cal}</b></span>
+        <span>P <b>${m.p}g</b></span>
+        <span>Na <b>${m.na}mg</b></span>
+        <span>K <b>${m.k}mg</b></span>
+      </div>
+    </div>
+  `).join("") || `<div class="empty">No matches.</div>`;
+}
+function showMeal(id){
+  const m = MEALS.find(x=>x.id===id); if(!m) return;
+  openModal(`<div class="modal-head"><h2>${m.name}</h2><button class="x" onclick="closeModal()">×</button></div>
+    <div style="margin-bottom:10px">
+      <span class="tag acc">${m.flavor}</span>
+      <span class="tag">${m.time} min</span>
+      ${(m.bestFor||[]).map(b=>`<span class="tag">${b}</span>`).join("")}
+      ${m.k>=1500?`<span class="tag good">High K</span>`:""}
+      ${m.na<=300?`<span class="tag good">Low sodium</span>`:""}
+      ${m.warn?`<span class="tag warn">${m.warn}</span>`:""}
+    </div>
+    <div class="grid-4">
+      <div class="stat"><div class="lbl">kcal</div><div class="val">${m.cal}</div></div>
+      <div class="stat"><div class="lbl">Protein</div><div class="val">${m.p}<small style="font-size:13px"> g</small></div></div>
+      <div class="stat ${m.na>500?'warn':''}"><div class="lbl">Na</div><div class="val">${m.na}</div></div>
+      <div class="stat ${m.k>=1500?'good':''}"><div class="lbl">K</div><div class="val">${m.k}</div></div>
+    </div>
+    <h3 style="margin-top:14px">Ingredients</h3>
+    <ul style="padding-left:18px;margin:0;color:var(--text-dim)">${m.ing.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <h3 style="margin-top:14px">Prep</h3>
+    <p style="color:var(--text-dim);margin:0">${m.prep}</p>
+    <h3 style="margin-top:14px">Storage</h3>
+    <p style="color:var(--text-dim);margin:0">${m.store}</p>
+    <h3 style="margin-top:14px">Micronutrients</h3>
+    <p style="color:var(--text-dim);margin:0">${m.micro}</p>
+    <hr>
+    <h3>Add to a day</h3>
+    <div class="grid-2" style="gap:6px">
+      ${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<button class="btn small" onclick="quickAddMeal('${d}','${m.id}')">${d}</button>`).join("")}
+    </div>
+    <small style="display:block;margin-top:8px">Picks a free slot (breakfast → lunch → dinner → snack → post-workout).</small>
+  `);
+}
+function quickAddMeal(day,id){
+  const slots=["breakfast","lunch","dinner","snack","postWorkout"];
+  for(const s of slots){
+    if(!state.plan[day][s]){ state.plan[day][s]=id; save(); toast(`Added to ${day} ${s}`); return; }
+  }
+  toast(`${day} is full`);
+}
+
+/* ---------- Planner ---------- */
+let activeDay = (()=>{ const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()]; return d==="Sun"?"Mon":d; })();
+function renderPlan(){
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  document.getElementById("dayTabs").innerHTML = days.map(d=>
+    `<button class="day-tab ${d===activeDay?'active':''}" onclick="activeDay='${d}';renderPlan()">${d}</button>`
+  ).join("");
+  const slots = [
+    ["breakfast","Breakfast"],["lunch","Lunch"],["dinner","Dinner"],["snack","Snack"],["postWorkout","Post-workout"]
+  ];
+  const dp = state.plan[activeDay];
+  document.getElementById("dayPlan").innerHTML = slots.map(([k,lbl])=>{
+    const m = dp[k] ? MEALS.find(x=>x.id===dp[k]) : null;
+    return `<div class="slot">
+      <div style="flex:1;min-width:0">
+        <div class="slot-lbl">${lbl}</div>
+        <div class="slot-meal ${m?'':'empty'}">${m?m.name:'— empty —'}</div>
+        ${m?`<small>${m.cal} kcal · P${m.p} · Na${m.na} · K${m.k}</small>`:''}
+      </div>
+      <div class="btn-row">
+        <button class="btn small" onclick="pickMeal('${k}')">${m?'Change':'Pick'}</button>
+        ${m?`<button class="btn small ghost" onclick="clearSlot('${k}')">×</button>`:''}
+      </div>
+    </div>`;
+  }).join("");
+  renderWeekTotals();
+}
+function pickMeal(slot){
+  openModal(`<div class="modal-head"><h2>Pick a meal · ${activeDay}</h2><button class="x" onclick="closeModal()">×</button></div>
+    <div class="search"><input id="pickSearch" placeholder="Search..." oninput="renderPickList('${slot}')"></div>
+    <div id="pickList"></div>`);
+  renderPickList(slot);
+}
+function renderPickList(slot){
+  const q = (document.getElementById("pickSearch")?.value||"").toLowerCase();
+  document.getElementById("pickList").innerHTML = MEALS.filter(m=>!q||m.name.toLowerCase().includes(q)||m.flavor.toLowerCase().includes(q))
+    .map(m=>`<div class="list-item tap" onclick="setSlot('${slot}','${m.id}')">
+      <div class="name">${m.name}</div>
+      <div class="desc">${m.flavor} · ${m.cal}kcal · P${m.p} · Na${m.na} · K${m.k}</div>
+    </div>`).join("");
+}
+function setSlot(slot,id){ state.plan[activeDay][slot]=id; save(); closeModal(); renderPlan(); }
+function clearSlot(slot){ state.plan[activeDay][slot]=null; save(); renderPlan(); }
+function clearWeek(){ if(confirm("Clear entire weekly plan?")){ state.plan = blankWeek(); save(); renderPlan(); } }
+function generate7(){
+  // Vary flavors across days
+  const breakfasts = MEALS.filter(m=>m.bestFor.includes("breakfast"));
+  const lunches = MEALS.filter(m=>m.bestFor.includes("lunch"));
+  const dinners = MEALS.filter(m=>m.bestFor.includes("dinner"));
+  const snacks = MEALS.filter(m=>m.bestFor.includes("snack")||m.bestFor.includes("post-workout"));
+  const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  let usedFlavor = "";
+  days.forEach((d,i)=>{
+    const pickVar = (arr)=>{
+      const ok = arr.filter(m=>m.flavor!==usedFlavor);
+      const pool = ok.length?ok:arr;
+      const m = pool[Math.floor(Math.random()*pool.length)];
+      usedFlavor = m.flavor;
+      return m.id;
+    };
+    state.plan[d] = {
+      breakfast: breakfasts.length?pickVar(breakfasts):null,
+      lunch: pickVar(lunches),
+      dinner: pickVar(dinners),
+      snack: snacks.length?pickVar(snacks):null,
+      postWorkout: null
+    };
+  });
+  save(); renderPlan(); rebuildGrocery(); toast("7-day plan generated");
+}
+function generate3Block(){
+  // Pick 3 lunches + 3 dinners + 1 breakfast x3 + 1 snack x3 — repeats across 3 days for batch prep
+  const breakfasts = MEALS.filter(m=>m.bestFor.includes("breakfast"));
+  const lunches = MEALS.filter(m=>m.bestFor.includes("lunch"));
+  const dinners = MEALS.filter(m=>m.bestFor.includes("dinner"));
+  const snacks = MEALS.filter(m=>m.bestFor.includes("snack")||m.bestFor.includes("post-workout"));
+  const pickN = (arr,n)=>[...arr].sort(()=>Math.random()-.5).slice(0,n);
+  const L = pickN(lunches,3), D = pickN(dinners,3), B = breakfasts[Math.floor(Math.random()*breakfasts.length)], S = snacks[Math.floor(Math.random()*snacks.length)];
+  ["Mon","Tue","Wed"].forEach((d,i)=>{
+    state.plan[d] = {breakfast:B?.id||null, lunch:L[i]?.id||null, dinner:D[i]?.id||null, snack:S?.id||null, postWorkout:null};
+  });
+  save(); renderPlan(); rebuildGrocery(); toast("3-day prep block ready");
+}
+function renderWeekTotals(){
+  let cal=0,p=0,na=0,k=0;
+  Object.values(state.plan).forEach(day=>{
+    Object.values(day).forEach(id=>{ if(id){ const m=MEALS.find(x=>x.id===id); if(m){ cal+=m.cal; p+=m.p; na+=m.na; k+=m.k; }}});
+  });
+  document.getElementById("weekTotals").innerHTML = `
+    <div class="stat"><div class="lbl">Avg kcal/day</div><div class="val">${Math.round(cal/7)}</div></div>
+    <div class="stat"><div class="lbl">Avg protein</div><div class="val">${Math.round(p/7)}<small style="font-size:13px"> g</small></div></div>
+    <div class="stat"><div class="lbl">Avg sodium</div><div class="val">${Math.round(na/7)}</div></div>
+  `;
+}
+
+/* ---------- Grocery ---------- */
+function rebuildGrocery(){
+  state.groceryRemoved = {};
+  save();
+  if(document.getElementById("sec-grocery").classList.contains("active")) renderGrocery();
+  toast("Grocery list rebuilt");
+}
+function buildAutoGrocery(){
+  const counts = {};
+  Object.values(state.plan).forEach(day=>{
+    Object.values(day).forEach(id=>{
+      if(!id) return;
+      const m = MEALS.find(x=>x.id===id);
+      if(!m) return;
+      m.ing.forEach(line=>{
+        // normalize to ingredient word(s)
+        const key = line.replace(/^\s*\d+\s*\/?\s*\d*\s*(oz|tbsp|tsp|cup|cups|cloves?|medium|small|large|can|cans|scoop|scoops|lb)?\s*/i,"").trim();
+        const norm = key.toLowerCase();
+        counts[norm] = counts[norm] || {label:key, qty:0};
+        counts[norm].qty++;
+      });
+    });
+  });
+  return counts;
+}
+function renderGrocery(){
+  const auto = buildAutoGrocery();
+  // Categorize
+  const groups = {Protein:[], Carb:[], Veg:[], Fat:[], Flavor:[], Other:[]};
+  Object.entries(auto).forEach(([norm,o])=>{
+    if(state.groceryRemoved[norm]) return;
+    let cat = "Other";
+    if(/chicken|turkey|salmon|tuna|cod|shrimp|egg|yogurt|cottage|whey|steak|sirloin|fish/.test(norm)) cat="Protein";
+    else if(/rice|potato|oat|wrap|quinoa|banana|berry|berries|orange/.test(norm)) cat="Carb";
+    else if(/spinach|broccoli|brussels|mushroom|pepper|tomato|cucumber|onion|bean|lentil/.test(norm)) cat="Veg";
+    else if(/avocado|olive oil|almond|walnut|chia|peanut butter|pesto/.test(norm)) cat="Fat";
+    else if(/lemon|lime|garlic|ginger|cilantro|parsley|basil|chili|paprika|cumin|curry|pepper$|vinegar|salsa|aminos|hot sauce|oregano|dill|sesame|cinnamon|marinara|mustard/.test(norm)) cat="Flavor";
+    groups[cat].push({norm,...o});
+  });
+
+  const renderGroup = (g)=>{
+    const items = groups[g];
+    if(!items.length) return "";
+    return `<h3 style="margin-top:14px">${g}</h3>` + items.map(i=>{
+      const checked = state.groceryChecked[i.norm];
+      return `<div class="list-item" style="display:flex;align-items:center;gap:10px;${checked?'opacity:.5':''}">
+        <input type="checkbox" ${checked?'checked':''} onchange="toggleGrocery('${i.norm.replace(/'/g,"\\'")}')" style="width:auto">
+        <div style="flex:1;min-width:0">
+          <div class="name" style="${checked?'text-decoration:line-through':''}">${i.label}</div>
+          <small>${i.qty} meal${i.qty>1?'s':''} need this · check Costco low-sodium variant if available</small>
+        </div>
+        <button class="btn small ghost" onclick="hideGrocery('${i.norm.replace(/'/g,"\\'")}')">×</button>
+      </div>`;
+    }).join("");
+  };
+
+  let html = "";
+  ["Protein","Carb","Veg","Fat","Flavor","Other"].forEach(g=>{ html += renderGroup(g); });
+
+  if(state.groceryManual.length){
+    html += `<h3 style="margin-top:14px">Custom</h3>` + state.groceryManual.map((it,idx)=>`
+      <div class="list-item" style="display:flex;align-items:center;gap:10px">
+        <input type="checkbox" ${it.done?'checked':''} onchange="toggleManual(${idx})" style="width:auto">
+        <div style="flex:1" class="name" style="${it.done?'text-decoration:line-through;opacity:.6':''}">${it.label}</div>
+        <button class="btn small ghost" onclick="removeManual(${idx})">×</button>
+      </div>`).join("");
+  }
+
+  if(!html) html = `<div class="empty">No meals planned yet. Build a plan to generate the list.</div>`;
+  document.getElementById("groceryList").innerHTML = html;
+}
+function toggleGrocery(k){ state.groceryChecked[k]=!state.groceryChecked[k]; save(); renderGrocery(); }
+function hideGrocery(k){ state.groceryRemoved[k]=true; save(); renderGrocery(); }
+function addManual(){
+  const v = document.getElementById("addItem").value.trim();
+  if(!v) return;
+  state.groceryManual.push({label:v,done:false});
+  document.getElementById("addItem").value=""; save(); renderGrocery();
+}
+function toggleManual(i){ state.groceryManual[i].done=!state.groceryManual[i].done; save(); renderGrocery(); }
+function removeManual(i){ state.groceryManual.splice(i,1); save(); renderGrocery(); }
+function copyGrocery(){
+  const auto = buildAutoGrocery();
+  const lines = ["GROCERY LIST",""];
+  Object.entries(auto).forEach(([norm,o])=>{ if(!state.groceryRemoved[norm]) lines.push(`- ${o.label}`); });
+  state.groceryManual.forEach(it=>lines.push(`- ${it.label}`));
+  navigator.clipboard.writeText(lines.join("\n")).then(()=>toast("Copied to clipboard")).catch(()=>toast("Copy failed"));
+}
+
+/* ---------- Cooking ---------- */
+function renderCook(){
+  document.getElementById("prepFlow").innerHTML = PREP_FLOW.map(s=>`<li>${s}</li>`).join("");
+  // unique meals from plan
+  const ids = new Set();
+  Object.values(state.plan).forEach(day=>Object.values(day).forEach(id=>{ if(id) ids.add(id); }));
+  const meals = [...ids].map(id=>MEALS.find(m=>m.id===id)).filter(Boolean);
+  document.getElementById("cookList").innerHTML = meals.length ? meals.map(m=>`
+    <div class="list-item">
+      <div class="name">${m.name} <small style="color:var(--text-faint)">· ${m.time} min</small></div>
+      <p style="color:var(--text-dim);margin:6px 0 4px;font-size:13px">${m.prep}</p>
+      <small><b style="color:var(--text-dim)">Storage:</b> ${m.store}</small>
+    </div>
+  `).join("") : `<div class="empty">No meals selected this week. <button class="btn small ghost" onclick="go('plan')">Plan now →</button></div>`;
+}
+
+/* ---------- Eating Out ---------- */
+function checkAdvice(){
+  const t = state.targets;
+  const cal = +document.getElementById("oCal").value||0;
+  const p = +document.getElementById("oP").value||0;
+  const na = +document.getElementById("oNa").value||0;
+  let html = "", cls = "advice";
+  const tips = [];
+  if(na > 1500){ tips.push("Sodium is high. Drink an extra 24-32 oz water now and keep sipping. Add high-K foods (banana, potato, spinach) to your next meal. Skip salty snacks and another sodium bomb today."); cls="advice warn"; }
+  else if(na > 800){ tips.push("Moderate sodium. Drink water, lean potassium-heavy at the next meal."); }
+  if(p < 25){ tips.push("Protein was low. Add a high-protein snack: Greek yogurt + whey, tuna, or a protein shake."); }
+  if(cal > t.cal*0.55){ tips.push("Calorie-heavy meal. Make the next meal lighter — lean protein + veg + small carb. Don't skip; just trim."); cls = cls==="advice warn"?"advice warn":"advice"; }
+  if(!tips.length){ tips.push("Numbers look fine. Stay consistent — judge by the week, not one meal."); }
+  if(cal > t.cal*0.8) cls = "advice bad";
+  document.getElementById("adviceBox").innerHTML = `<div class="${cls}"><b>Damage control:</b> ${tips.join(" ")}</div>`;
+}
+function saveOut(){
+  const file = document.getElementById("oImg").files[0];
+  const entry = {
+    id: Date.now(),
+    rest: document.getElementById("oRest").value,
+    meal: document.getElementById("oMeal").value,
+    date: document.getElementById("oDate").value || todayStr(),
+    cal: +document.getElementById("oCal").value||0,
+    p: +document.getElementById("oP").value||0,
+    c: +document.getElementById("oC").value||0,
+    f: +document.getElementById("oF").value||0,
+    na: +document.getElementById("oNa").value||0,
+    k: +document.getElementById("oK").value||0,
+    notes: document.getElementById("oNotes").value,
+    advice: document.getElementById("adviceBox").innerHTML,
+    img: null
+  };
+  const finish = ()=>{
+    state.outMeals.unshift(entry);
+    save(); renderOut();
+    ["oRest","oMeal","oCal","oP","oC","oF","oNa","oK","oNotes"].forEach(id=>document.getElementById(id).value="");
+    document.getElementById("oImg").value="";
+    document.getElementById("adviceBox").innerHTML="";
+    toast("Restaurant meal saved");
+  };
+  if(file){
+    const r = new FileReader();
+    r.onload = e=>{
+      // Compress if too large
+      const img = new Image();
+      img.onload = ()=>{
+        const max = 800;
+        const scale = Math.min(1, max/Math.max(img.width,img.height));
+        const c = document.createElement("canvas");
+        c.width = img.width*scale; c.height = img.height*scale;
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        try{
+          entry.img = c.toDataURL("image/jpeg", 0.7);
+        }catch(err){ entry.img = e.target.result; }
+        finish();
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  } else { finish(); }
+}
+function renderOut(){
+  const list = state.outMeals;
+  document.getElementById("outList").innerHTML = list.length ? list.map(o=>`
+    <div class="log-card">
+      <div class="top">
+        <div>
+          <div class="name" style="font-weight:600">${o.meal||"(meal)"} <small style="color:var(--text-faint)">· ${o.rest||"(restaurant)"}</small></div>
+          <small>${fmt(o.date)}</small>
+        </div>
+        <button class="btn small ghost" onclick="deleteOut(${o.id})">×</button>
+      </div>
+      <div class="row macros" style="margin-top:6px;font-size:12px;color:var(--text-dim);gap:14px;flex-wrap:wrap">
+        <span>kcal <b style="color:var(--text)">${o.cal}</b></span>
+        <span>P <b style="color:var(--text)">${o.p}g</b></span>
+        <span>Na <b style="color:var(--text)">${o.na}mg</b></span>
+        <span>K <b style="color:var(--text)">${o.k}mg</b></span>
+      </div>
+      ${o.notes?`<p style="color:var(--text-dim);font-size:13px;margin:8px 0 0">${o.notes}</p>`:''}
+      ${o.img?`<img src="${o.img}" alt="meal photo">`:''}
+      ${o.advice?o.advice:''}
+    </div>
+  `).join("") : `<div class="empty">No restaurant meals logged yet.</div>`;
+}
+function deleteOut(id){
+  if(!confirm("Delete this entry?")) return;
+  state.outMeals = state.outMeals.filter(o=>o.id!==id);
+  save(); renderOut();
+}
+
+/* ---------- Daily Log ---------- */
+function renderLogPage(){
+  const dateInput = document.getElementById("logDate");
+  if(!dateInput.value) dateInput.value = todayStr();
+  dateInput.onchange = loadLogForDate;
+  loadLogForDate();
+  drawCharts();
+}
+function loadLogForDate(){
+  const d = document.getElementById("logDate").value;
+  const log = state.logs[d] || {};
+  const map = {lWt:"wt",lSleep:"sleep",lSteps:"steps",lWater:"water",lCal:"cal",lP:"p",lNa:"na",lK:"k",lEnergy:"energy",lDig:"dig",lMirror:"mirror",lNotes:"notes"};
+  Object.entries(map).forEach(([id,k])=>{ document.getElementById(id).value = log[k]??""; });
+  document.getElementById("lWorkout").checked = !!log.workout;
+}
+function saveLog(){
+  const d = document.getElementById("logDate").value;
+  const get = id=>{const v=document.getElementById(id).value; return v===""?undefined:isNaN(+v)?v:+v};
+  const log = state.logs[d] || {};
+  Object.assign(log, {
+    wt:get("lWt"), sleep:get("lSleep"), steps:get("lSteps"), water:get("lWater"),
+    cal:get("lCal"), p:get("lP"), na:get("lNa"), k:get("lK"),
+    energy:get("lEnergy"), dig:get("lDig"), mirror:get("lMirror"),
+    notes:document.getElementById("lNotes").value,
+    workout:document.getElementById("lWorkout").checked
+  });
+  state.logs[d] = log;
+  save(); toast("Day logged");
+  drawCharts();
+  if(d===todayStr()) renderDash();
+}
+
+/* ---------- Charts (vanilla canvas) ---------- */
+function drawCharts(){
+  const days = [];
+  for(let i=13;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    days.push(d.toISOString().slice(0,10));
+  }
+  drawLine("chartWt", days.map(d=>state.logs[d]?.wt));
+  drawLine("chartCal", days.map(d=>state.logs[d]?.cal), state.targets.cal);
+  drawLine("chartP", days.map(d=>state.logs[d]?.p), state.targets.protein);
+  drawLine("chartNa", days.map(d=>state.logs[d]?.na), state.targets.sodium, true);
+}
+function drawLine(canvasId, data, target, inverse){
+  const c = document.getElementById(canvasId);
+  if(!c) return;
+  const dpr = window.devicePixelRatio||1;
+  const w = c.clientWidth, h = 120;
+  c.width = w*dpr; c.height = h*dpr;
+  const ctx = c.getContext("2d");
+  ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#1a1a1f";
+  ctx.fillRect(0,0,w,h);
+
+  const pts = data.map((v,i)=>({v: typeof v==="number"?v:null,i}));
+  const nums = pts.filter(p=>p.v!==null).map(p=>p.v);
+  if(!nums.length){
+    ctx.fillStyle = "#65656f"; ctx.font="12px -apple-system,sans-serif";
+    ctx.fillText("No data yet — log days to see trends", 12, h/2);
+    return;
+  }
+  const min = Math.min(...nums, target||Infinity);
+  const max = Math.max(...nums, target||0);
+  const pad = (max-min)*0.1 || 1;
+  const y0 = min - pad, y1 = max + pad;
+  const xStep = (w-30)/Math.max(1, pts.length-1);
+  const yMap = v => h-12 - ((v-y0)/(y1-y0))*(h-30);
+
+  // target line
+  if(target){
+    ctx.strokeStyle = inverse?"#5a4322":"#1f3a5a";
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(20, yMap(target));
+    ctx.lineTo(w-10, yMap(target));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // line
+  ctx.strokeStyle = "#7dd3fc";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  let started = false;
+  pts.forEach((p,i)=>{
+    if(p.v===null) return;
+    const x = 20 + i*xStep, y = yMap(p.v);
+    if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // points
+  pts.forEach((p,i)=>{
+    if(p.v===null) return;
+    const x = 20 + i*xStep, y = yMap(p.v);
+    ctx.fillStyle = "#7dd3fc";
+    ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+  });
+
+  // labels
+  ctx.fillStyle = "#65656f";
+  ctx.font = "10px -apple-system,sans-serif";
+  ctx.fillText(Math.round(y1*10)/10, 2, 12);
+  ctx.fillText(Math.round(y0*10)/10, 2, h-2);
+}
+
+/* ---------- Rules ---------- */
+function renderRules(){
+  document.getElementById("rulesList").innerHTML = RULES.map((r,i)=>
+    `<div class="rule"><div class="n">${i+1}</div><div>${r}</div></div>`
+  ).join("");
+}
+
+/* ---------- Modal ---------- */
+function openModal(html){
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+
+/* ---------- Export / Import / Reset ---------- */
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `physique-os-backup-${todayStr()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  toast("Backup downloaded");
+}
+function importData(e){
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const data = JSON.parse(r.result);
+      if(!data.targets || !data.plan) throw "Invalid file";
+      state = data; save();
+      toast("Backup imported"); go("dash");
+    }catch(err){ alert("Invalid backup file"); }
+  };
+  r.readAsText(file);
+}
+function resetApp(){
+  if(!confirm("Erase ALL data? This cannot be undone.")) return;
+  if(!confirm("Really reset everything?")) return;
+  localStorage.removeItem(LS_KEY);
+  location.reload();
+}
+
+/* ---------- Init ---------- */
+function init(){
+  document.getElementById("todayPill").textContent = fmt(todayStr());
+  renderTabs();
+  go("dash");
+}
+init();
+</script>
+</body>
+</html>
